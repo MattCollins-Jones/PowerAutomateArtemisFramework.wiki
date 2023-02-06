@@ -1,0 +1,98 @@
+# Introduction
+
+The purpose of this guide is to provide coding standards to be used in Power Automate. This will cover creation of flows, layout/design, coding, naming conventions and more. This is a living document and will change over time as new features are implemented or better standards are defined.
+This document only covers Cloud Flows.
+
+# Flow Creation
+Flows should be created inside a solution wherever possible. This will enable ALM using modern tooling. Solutions do require Dataverse environments.
+When creating a flow, the flow should be named:
+Trigger Table Name – Description of flow
+This format allows makers to see all flows triggered from a specific table, this is extremely useful when troubleshooting.
+e.g.
+Events – When event created, add to events calendar
+Manual Trigger – List flows in Environment
+If data sources other than Dataverse are used, consider including a prefix of the data source.
+e.g.
+EX Forms Response – When response added, email account manager
+SQL Scheduled flow – Execute Stored Procedure, get Contacts
+This is also useful if your solution contains a mix of flows from various data sources.
+
+After a flow is created, the description in the flow details screen should be updated. This should include the date, a version number, the person who created/update the flow and the purpose. E.g.
+22/12/22 MCJ V1.0 – Initial Release
+15/01/23 MCJ V1.1 - Updated error handling
+This does not need to be done for every update, but for major changes to a flow that will be deployed to production, it is a good idea to update this. The Description field does have a limited number of characters, so if you reach this limit, considered updating previous entries to be more succulent or moving your version history to a Compose Step inside the flow itself.
+A compose step will consume an API call when the flow is run, meaning for high volume flows, this will not be ideal and updated the description would be a preferred method.
+
+# Flow Trigger
+Flows can be triggered based on events in data sources, manually, on a schedule or from another flow. Limiting the number of runs of a flow will reduce the API calls, reduce load on servers and make your applications run better. You should implement Trigger Conditions or Filter Rows, depending on your data source.
+Each data source is different, so filtering the trigger will be dependent on that. Dataverse has Filter Rows on the main trigger screen, whereas SharePoint does not, but you can implement a Triggering Condition by going to the settings of the trigger and writing the oData expression there. 
+As Triggering Conditions are not visible unless you look at the settings for a trigger, when a Filtering Rows (or similar) is available, this should be used; when a Triggering Condition is used, a Note should be added to the trigger with details of the condition.
+The Flow trigger should be renamed to describe when the flow will trigger. E.g.
+When an account record is created
+When a new document is uploaded
+When a contact’s telephone number is updated
+
+# Flow Actions
+Flow actions should be renamed as they are being created. If you write an expression manually and then change the name of an action later, you will need to update that expression in every place it is being used. This is not the case for dynamic content, but this practice should be followed regardless.
+An action should be renamed while still indicating the type of action that it is. As there is no way to define what an action is, a portion of the original name should remain. E.g.
+List Rows – List Account Records
+Get Row – Get Contact Record
+Update Row – Update Opportunity record with customer data
+
+Notes can be used on actions to explain where this action is being used elsewhere in the flow; this is particularly useful if you have large flows and are unsure if altering this action, could have consequences elsewhere.
+Comments are less visible than notes, as comments are the Microsoft 365 collaboration-esque design, which are stored in a Dataverse table. Not only does this mean you need to have a Dataverse environment to use them, but there are no visual indicators of a comment unless your click on Comments, so Comments can be used for collaborating on a flow, but Notes should be used for useful information about the action. Comments are also left behind in the developer/previous environment, as they are stored in a table and Dataverse solutions to not include data, Notes are part of a flow definition and are always brought through.
+
+# Variables
+Variables need to be initialised before they can be used, this should be done at the start of a flow. The name of the variable should be prefixed “var” and then the name of the variable. E.g.
+varUserID
+varCountOfRows
+
+Although they do appear in their own section when picking dynamic content, prefixing these will help when writing expressions that include variables.
+Variables need to be initialised first before they can be used. They cannot be initialised in a Scope or certain other controls. Therefore, it is best practice to initialise all your variables at the top of the flow, grouped together.
+Scope
+Scopes allow you to group several actions together, this can help users quickly and easily navigate around a flow, especially larger flows. As actions are grouped, a Scope can enable a Try-Catch error handling method, without the need to configure this per action. Your first scope contains a series of actions where you are trying to create/update/delete data, the following scope contains error handling (logging to a Dataverse table/Azure table/SharePoint List, sending emails/notifications etc) and this step only runs if the previous scope fails or times out. 
+If possible, you should split your Scopes to relevant actions or logical actions and use Try-Catch on these. For example, A Scope that Calls and API and retrieves data, then a Scope that writes the data to a Dataverse Table. This allows you to easily see which set of actions failed, if it’s the API you can investigate that, else if it’s the Dataverse table, you can investigate that; no need to open up the scope and look through a dozen or so actions to find the failure.
+
+# Expressions
+Expressions can be written using formulas to manipulate data, do data validations and write conditions. It is recommended to use the experimental editor wherever possible (Experimental at the time of writing this) so that you can easily read and update the Expression over multiple lines, instead of a single line.
+When using this, it is possible to ident your code for easier reading. You cannot do this on the standard editor.
+If(equals(1,1), ‘Yes’, ‘No’)
+Becomes:
+If(
+	Equals(1,1)
+‘Yes’,
+‘No’)
+
+While the above example is basic, when you have bigger expressions or nested IF statements, it can easily become difficult to understand the code without indentation.
+Keyboard shortcuts are available to ident code.
+Ctrl + ] – Increases the indent
+Ctrl + [ - Decreases the indent
+
+Each Action in Power Automate consumes and API call, so if you use an action like Convert time zone, instead of the function that does the same thing, you are increasing your API calls per flow and could lead to throttling for bigger flows/environments/organisations. To reduce API calls, Expressions should be written directly in the Action being used for the Expression.
+However, sometimes this does not make it easy to understand or to update. For example, you are building a FetchXML query which could contain multiple columns and values and you need to get the column, see if it’s blank, if it’s not then add the value and concatenate the FetchXML and then insert that into a List Rows action for Dataverse. Putting all that as several expressions in a single action would be difficult to maintain. Breaking them into smaller Compose steps and then adding just the output of those compose actions to your List Rows Action, would be better.
+if(
+or(
+equals(body('Parse_JSON')?['Payload']?[‘Widgets’],null),
+equals(body('Parse_JSON')?['Payload']?[‘Widgets’],'')),
+null,
+concat('<condition entityname="Widget" attribute="mcj_widget" operator="eq" value="',body('Parse_JSON')?['Payload']?[‘ Widgets’],'" />')
+)
+
+Add screenshot of flow using something like this.
+Additionally, you can avoid unnecessary Apply to Each loops using expressions, as they look messy and it’s harder to maintain. If you only have a single row coming from an array, consider an expression like:
+first(outputs('List_Rows_Action_Name')?['body/value'])?['contactid']
+
+# API Calls
+When designing a flow that will be used in an organisation, you should consider the API calls inside a flow. Building several large flows that runs thousands of times a day and have hundreds of actions, will very easily take an organisation over its API entitlement and can lead to throttling or additional costs.
+Each action in a flow is 1 API call, so reducing the number of actions, as mentioned in the previous section, is good practice. Apply to Each loops are a good example of how API calls can increase significantly.
+If you have an Apply to each loop with 5 actions inside of it, and you loop through 10 records, the API calls for the Apply to each loop will be 50.
+
+# Error Handling and logging
+If a Flow is critical to an organisation, it should be created with Error handling. Error handling is the process of creating a method to do something when the flow errors. This could be sending an email or a Microsoft Teams/push notification, creating a record or retrying the same action later. However, you decide to do the error handling, you should ensure it is robust and covers all the actions in a flow.
+As mentioned in the Scope section, Scopes can be used to group actions together, so when creating error handling, it is simple to catch an error if one occurs inside a scope and then perform an action. You should split your scopes and error handling into logical sections, so 1 scope for calling an API, 1 scope for creating record, 1 scope for Uploading Documents to a Document library, and 1 scope for each of these scopes so a total of 6 scopes. Each error handling scope should have a similar name to the action scope. E.g., ScopeAPI and ScopeAPIFailed.
+
+# Environment Variables
+To be added...
+
+# Connections/Service Accounts/Service Principles
+To be added...
