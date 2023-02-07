@@ -84,14 +84,13 @@ Expressions can be written using formulas to manipulate data, do data validation
 
 When using this, it is possible to ident your code for easier reading. You cannot do this on the standard editor.
 
-`If(equals(1,1), ‘Yes’, ‘No’)`
+
+![2023-02-07_08-52-05](https://user-images.githubusercontent.com/60160115/217197738-773cda81-285b-423e-a70c-400c4f2b974e.png)
 
 Becomes:
 
-`If(`
-	`Equals(1,1)`
-`‘Yes’,`
-`‘No’)`
+![2023-02-07_08-51-44](https://user-images.githubusercontent.com/60160115/217197678-d2c22652-b1fb-4ce5-a07f-ee48301454eb.png)
+
 
 While the above example is basic, when you have bigger expressions or nested IF statements, it can easily become difficult to understand the code without indentation.
 
@@ -104,15 +103,12 @@ Each Action in Power Automate consumes and API call, so if you use an action lik
 
 However, sometimes this does not make it easy to understand or to update. For example, you are building a FetchXML query which could contain multiple columns and values and you need to get the column, see if it’s blank, if it’s not then add the value and concatenate the FetchXML and then insert that into a List Rows action for Dataverse. Putting all that as several expressions in a single action would be difficult to maintain. Breaking them into smaller Compose steps and then adding just the output of those compose actions to your List Rows Action, would be better.
 
-`if(`
-`or(`
-`equals(body('Parse_JSON')?['Payload']?[‘Widgets’],null),`
-`equals(body('Parse_JSON')?['Payload']?[‘Widgets’],'')),`
-`null,`
-`concat('<condition entityname="Widget" attribute="mcj_widget" operator="eq" value="',body('Parse_JSON')?['Payload']?[‘ Widgets’],'" />')`
-`)`
+`if(or(equals(body('Parse_JSON')?['Payload']?['Widgets'],null),equals(body('Parse_JSON')?['Payload']?['Widgets'],'')),null,concat('<condition entityname="Widget" attribute="mcj_widget" operator="eq" value="',body('Parse_JSON')?['Payload']?['Widgets'],'" />'))`
 
-Add screenshot of flow using something like this.
+
+![2023-02-07_09-21-38](https://user-images.githubusercontent.com/60160115/217203852-70c9b882-1b93-422a-894b-3e0392002473.png)
+
+
 
 Additionally, you can avoid unnecessary Apply to Each loops using expressions, as they look messy and it’s harder to maintain. If you only have a single row coming from an array, consider an expression like:
 
