@@ -72,7 +72,7 @@ Variables need to be initialised before they can be used, this should be done at
 * **varCountOfRows**
 
 Although they do appear in their own section when picking dynamic content, prefixing these will help when writing expressions that include variables.
-Variables need to be initialised first before they can be used. They cannot be initialised in a Scope or certain other controls. Therefore, it is best practice to initialise all your variables at the top of the flow, grouped together.
+Variables need to be initialised first before they can be used, they cannot be initialised in a Scope or certain other controls. Therefore, it is best practice to initialise all your variables at the top of the flow, grouped together.
 
 # Scope
 Scopes allow you to group several actions together, this can help users quickly and easily navigate around a flow, especially larger flows. As actions are grouped, a Scope can enable a Try-Catch error handling method, without the need to configure this per action. Your first scope contains a series of actions where you are trying to create/update/delete data, the following scope contains error handling (logging to a Dataverse table/Azure table/SharePoint List, sending emails/notifications etc) and this step only runs if the previous scope fails or times out. 
