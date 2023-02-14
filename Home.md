@@ -11,4 +11,4 @@ Artemis is the greek god of hunting or hunters, often times pictured with a bow 
 
 
 # Collaborators
-This is also derived from years of building flows with colleagues, gaining feedback, discussing the best practices for implementation. These people are too many to name, but the one who stands out as instrumental in these is Andrew Wolfe.
+This is derived from years of building flows with colleagues, gaining feedback, discussing the best practices for implementation. These people are too many to name, but the one who stands out as instrumental in these is Andrew Wolfe.
