@@ -26,6 +26,20 @@ If data sources other than Dataverse are used, consider including a prefix of th
 
 This is also useful if your solution contains a mix of flows from various data sources.
 
+You should also consider the size of your organisation and how many apps will be developed in a single environment. If a large organisation will create multiple apps in a single environment, it might be best to prefix a flow the the App they are triggered from or belong to E.g.
+
+* **EA: Events – When event created, add to events calendar**
+
+* **SA: Opportunity - When Opp estimated closes in the past, create a task for owner**
+
+* **CA: Power Apps - Create ICS file for download**
+
+In the above examples, EA = Event App, SA = Sales App, CA = Calendar App.
+
+Child flows, triggered from Parent flows, should be labeled as such so that you can quickly Identify them. E.g.
+
+* **Child - Retrieve data from API**
+
 After a flow is created, the description in the flow details screen should be updated. This should include the date, a version number, the person who created/update the flow and the purpose. E.g.
 
 
@@ -37,8 +51,9 @@ After a flow is created, the description in the flow details screen should be up
 ![2023-02-14_11-18-15](https://user-images.githubusercontent.com/60160115/218721941-9320d16e-e1b7-4104-937f-2f30e7b03c9f.png)
 
 
-This does not need to be done for every update, but for major changes to a flow that will be deployed to production, it is a good idea to update this. The Description field does have a limited number of characters, so if you reach this limit, considered updating previous entries to be more succulent or moving your version history to a Compose Step inside the flow itself.
-A compose step will consume an API call when the flow is run, meaning for high volume flows, this will not be ideal and updated the description would be a preferred method.
+This does not need to be done for every update, but for major changes to a flow that will be deployed to production, it is a good idea to update this. The Description field does have a limited number of characters, so if you reach this limit, considered updating previous entries to be more succulent or moving your version history to a Compose Step inside the flow itself. A compose step will consume an API call when the flow is run, meaning for high volume flows, this will not be ideal and updated the description would be a preferred method.
+
+If this is a Child flow or a Parent flow, it is a good idea to put the name of the Child/Parent flow in the description. This saves time by preventing people from having to open Flows and find where a child flow is triggered to get the name, or search round looking for which parent flow triggers the child flow. If you have a large number of Parent flows, you may also consider putting "Parent" in the flow name to save time.
 
 # Flow Trigger
 Flows can be triggered based on events in data sources, manually, on a schedule or from another flow. Limiting the number of runs of a flow will reduce the API calls, reduce load on servers and make your applications run better. You should implement Trigger Conditions or Filter Rows, depending on your data source.
