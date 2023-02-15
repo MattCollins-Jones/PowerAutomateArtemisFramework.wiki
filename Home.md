@@ -11,4 +11,11 @@ Artemis is the greek god of hunting or hunters, often times pictured with a bow 
 
 
 # Collaborators
-This is derived from years of building flows with colleagues, gaining feedback, discussing the best practices for implementation. These people are too many to name, but the one who stands out as instrumental in these is Andrew Wolfe.
+This framework is derived from years of building flows with colleagues, gaining feedback, discussing the best practices for implementation. These people are too many to name, but the one who stands out as instrumental in these is Andrew Wolfe.
+
+Getting ideas and feedback from others building flows is invaluable, not only does a healthy discussion on best practices allow us to refine these, but it help highlight areas people might not consider. Several people have helped in shaping this framework into what it is today:
+
+* Jerry Weinstock
+* Matt Weston
+* Sara Lagerquist
+* Paul Culmsee 
