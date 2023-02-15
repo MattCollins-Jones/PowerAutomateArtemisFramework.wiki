@@ -1,6 +1,6 @@
 # Introduction
 
-The purpose of this guide is to provide coding standards to be used in Power Automate. This will cover creation of flows, layout/design, coding, naming conventions and more. This is a living document and will change over time as new features are implemented or better standards are defined.
+The purpose of this guide is to provide coding standards to be used in Power Automate. This will cover creation of flows, layout/design, coding, naming conventions and more. This is a living document and will change over time as new features are implemented or better standards are defined. As with anything, peoples opinions may differ and I've taken feedback and updated this based on their ideas. I'm happy to have discussions about improvements to this framework.
 
 # Flow Creation
 Flows should be created inside a solution wherever possible. This will enable ALM using modern tooling. Solutions do require Dataverse environments.
