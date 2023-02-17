@@ -104,7 +104,7 @@ If possible, you should split your Scopes to relevant actions or logical actions
 # Expressions
 Expressions can be written using formulas to manipulate data, do data validations and write conditions. It is recommended to use the experimental editor wherever possible (Experimental at the time of writing this) so that you can easily read and update the Expression over multiple lines, instead of a single line.
 
-When using this, it is possible to ident your code for easier reading. You cannot do this on the standard editor.
+When using this, it is possible to indent your code for easier reading. You cannot do this on the standard editor.
 
 
 ![2023-02-07_08-52-05](https://user-images.githubusercontent.com/60160115/217197738-773cda81-285b-423e-a70c-400c4f2b974e.png)
@@ -116,7 +116,7 @@ Becomes:
 
 While the above example is basic, when you have bigger expressions or nested IF statements, it can easily become difficult to understand the code without indentation.
 
-Keyboard shortcuts are available to ident code:
+Keyboard shortcuts are available to indent code:
 
 * **Ctrl + ] – Increases the indent**
 * **Ctrl + [ - Decreases the indent**
@@ -153,5 +153,5 @@ Errors should be logged somewhere for admins to review flows that have error'd/f
 # Environment Variables
 To be added...
 
-# Connections/Service Accounts/Service Principles
+# Connections/Service Accounts/Service Principals
 To be added...
