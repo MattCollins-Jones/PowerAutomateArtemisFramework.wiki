@@ -12,10 +12,13 @@ When creating a flow, the flow should be named:
 
 This format allows makers to see all flows triggered from a specific table, this is extremely useful when troubleshooting. E.g.
 
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+| Events – When event created, add to events calendar| Can identify the trigger table and trigger event, also what the flow then does | when a row is created, updated or deleted,add a row| Does not identify the table or trigger, so no idea where this is triggered from inside an app unless you click into the flow| 
+| Manual Trigger – List flows in Environment| Identifies this is a manual trigger and the flow action|Button->List flows in Environment, Compose| Poorly formatted, include actions automatically in the name that aren't relevant to the whole flow|
 
-* **Events – When event created, add to events calendar**
 
-* **Manual Trigger – List flows in Environment**
+
 
 
 If data sources other than Dataverse are used, consider including a prefix of the data source. E.g.
