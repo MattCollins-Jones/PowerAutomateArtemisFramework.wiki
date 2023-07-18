@@ -23,9 +23,10 @@ This format allows makers to see all flows triggered from a specific table, this
 
 If data sources other than Dataverse are used, consider including a prefix of the data source. E.g.
 
-* **EX Forms Response – When response added, email account manager**
-
-* **SQL Scheduled flow – Execute Stored Procedure, get Contacts**
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|EX Forms Response – When response added, email account manager| Identifies the data is stored in Excel via Microsoft Forms| When a Response is added, email account manager| Does not identify the data source|
+|SQL Scheduled flow – Execute Stored Procedure, get Contacts| Identifies SQL as a data source and that this is a flow that runs on a schedule| Execute stored procedure, get contacts, do this nightly| Does not identify the data source, and the cadence of the flow is obscured at the end of the name, instead of at the start| 
 
 This is also useful if your solution contains a mix of flows from various data sources.
 
