@@ -32,11 +32,11 @@ This is also useful if your solution contains a mix of flows from various data s
 
 You should also consider the size of your organisation and how many apps will be developed in a single environment. If a large organisation will create multiple apps in a single environment, it might be best to prefix a flow the the App they are triggered from or belong to E.g.
 
-* **EA: Events – When event created, add to events calendar**
-
-* **SA: Opportunity - When Opp estimated closes in the past, create a task for owner**
-
-* **CA: Power Apps - Create ICS file for download**
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|EA: Events – When event created, add to events calendar| EA is the acronym for Events App, this identifies which app this is connected to| Events – When event created, add to events calendar| Identifies the table this flow runs from, but not the application|
+|SA: Opportunity - When Opp estimated closes in the past, create a task for owner| Identifies the app as the Sales App that this flow connects to. The Opportunity table may be used across multiple applications, but this may only be triggered from this application| All Applications - Opportunity - When Opp estimated closes in the past, create a task for owner| States all apps use this flow, but if that is the case, the prefix of application is not needed|
+|CA: Power Apps - Create ICS file for download| Identifies this flow running from the Calendar App| Create ICS file for download| Does not identify the application or the source|
 
 In the above examples, EA = Event App, SA = Sales App, CA = Calendar App.
 
