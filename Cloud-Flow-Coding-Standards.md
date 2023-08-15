@@ -7,14 +7,14 @@ Flows should be created inside a solution wherever possible. This will enable AL
 When creating a flow, the flow should be named:
 
 
-* **Trigger Table Name – Description of flow**
+* **Trigger Table Name (CUD) – Description of flow**
 
 
-This format allows makers to see all flows triggered from a specific table, this is extremely useful when troubleshooting. E.g.
+This format allows makers to see all flows triggered from a specific table, this is extremely useful when troubleshooting. Adding in the table suffix of (CUD) Create, Update, Delete; also allows people to see under what circumstances a flow triggers. This allows you to skip over flows that only trigger on delete, if you know the flow you are looking for runs on create.
 
 | Good Example | Good Reason | Bad Example | Bad Reason |
 |--------------|-------------|-------------|------------|
-| Events – When event created, add to events calendar| Can identify the trigger table and trigger event, also what the flow then does | when a row is created, updated or deleted,add a row| Does not identify the table or trigger, so no idea where this is triggered from inside an app unless you click into the flow| 
+| Events (C) – When event created, add to events calendar| Can identify the trigger table and trigger event, also what the flow then does | when a row is created, updated or deleted, add a row| Does not identify the table or trigger, so no idea where this is triggered from inside an app unless you click into the flow| 
 | Manual Trigger – List flows in Environment| Identifies this is a manual trigger and the flow action|Button->List flows in Environment, Compose| Poorly formatted, include actions automatically in the name that aren't relevant to the whole flow|
 
 
@@ -25,7 +25,7 @@ If data sources other than Dataverse are used, consider including a prefix of th
 
 | Good Example | Good Reason | Bad Example | Bad Reason |
 |--------------|-------------|-------------|------------|
-|EX Forms Response – When response added, email account manager| Identifies the data is stored in Excel via Microsoft Forms| When a Response is added, email account manager| Does not identify the data source|
+|EX Forms Response (C) – When response added, email account manager| Identifies the data is stored in Excel via Microsoft Forms| When a Response is added, email account manager| Does not identify the data source|
 |SQL Scheduled flow – Execute Stored Procedure, get Contacts| Identifies SQL as a data source and that this is a flow that runs on a schedule| Execute stored procedure, get contacts, do this nightly| Does not identify the data source, and the cadence of the flow is obscured at the end of the name, instead of at the start| 
 
 This is also useful if your solution contains a mix of flows from various data sources.
@@ -34,8 +34,8 @@ You should also consider the size of your organisation and how many apps will be
 
 | Good Example | Good Reason | Bad Example | Bad Reason |
 |--------------|-------------|-------------|------------|
-|EA: Events – When event created, add to events calendar| EA is the acronym for Events App, this identifies which app this is connected to| Events – When event created, add to events calendar| Identifies the table this flow runs from, but not the application|
-|SA: Opportunity - When Opp estimated closes in the past, create a task for owner| Identifies the app as the Sales App that this flow connects to. The Opportunity table may be used across multiple applications, but this may only be triggered from this application| All Applications - Opportunity - When Opp estimated closes in the past, create a task for owner| States all apps use this flow, but if that is the case, the prefix of application is not needed|
+|EA (CU): Events – When event created or updated, add to events calendar| EA is the acronym for Events App, this identifies which app this is connected to| Events – When event created, add to events calendar| Identifies the table this flow runs from, but not the application|
+|SA (U): Opportunity - When Opp estimated closes in the past, create a task for owner| Identifies the app as the Sales App that this flow connects to. The Opportunity table may be used across multiple applications, but this may only be triggered from this application| All Applications - Opportunity - When Opp estimated closes in the past, create a task for owner| States all apps use this flow, but if that is the case, the prefix of application is not needed|
 |CA: Power Apps - Create ICS file for download| Identifies this flow running from the Calendar App| Create ICS file for download| Does not identify the application or the source|
 
 In the above examples, EA = Event App, SA = Sales App, CA = Calendar App.
@@ -46,10 +46,10 @@ Child flows, triggered from Parent flows, should be labeled as such so that you 
 
 After a flow is created, the description in the flow details screen should be updated. This should include the date, a version number, the person who created/update the flow and the purpose. E.g.
 
-
-* **22/12/22 MCJ V1.0 – Initial Release**
-
-* **15/01/23 MCJ V1.1 - Updated error handling**
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+22/12/22 MCJ V1.0 – Initial Release| Date formatted, initials of person that did the work, small note of work completed.| Today - created flow| No date of when the flow was finished, no initials of person that created it.|
+|15/01/23 MCJ V1.1 - Updated error handling, added notifications #12 #32| Includes links to Jira/ADO tickets, that contain more information of what is features were added to the flow| Blank| No details of what the flow does, who built it, when it was edited etc|
 
 
 ![2023-02-14_11-18-15](https://user-images.githubusercontent.com/60160115/218721941-9320d16e-e1b7-4104-937f-2f30e7b03c9f.png)
@@ -68,11 +68,11 @@ Each data source is different, so filtering the trigger will be dependent on tha
 As Triggering Conditions are not visible unless you look at the settings for a trigger, when a Filtering Rows (or similar) is available, this should be used; when a Triggering Condition is used, a Note should be added to the trigger with details of the condition.
 The Flow trigger should be renamed to describe when the flow will trigger. E.g.
 
-* **When an account record is created**
-
-* **When a new document is uploaded**
-
-* **When a contact’s telephone number is updated**
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|When an account record is created| Keeps details that the trigger is based on a create, update or delete trigger and identifies the table| When a row is created, updated or deleted| Does not identify the table this is triggered from|
+|When a new Invoice is uploaded| Details the action the person is doing, outside of a CUD action and the type of document| When a file is created in a folder (deprecated)| Doesn't detail the type(s) of files created and uses a deprecated trigger|
+|When a contact’s telephone number is updated| Identifies the table and the column that triggers the flow| Contact Telephone| Too generic, and doesn't specify the CUD action|
 
 
 # Flow Actions
