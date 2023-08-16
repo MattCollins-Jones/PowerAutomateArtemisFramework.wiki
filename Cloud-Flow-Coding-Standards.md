@@ -159,7 +159,28 @@ As mentioned in the Scope section, Scopes can be used to group actions together,
 Errors should be logged somewhere for admins to review flows that have error'd/failed/cancelled/timed out. You can store flow runs in Dataverse or an Azure table and for more business critical flows, it might be worth setting up notifications from push notifications on phones to emails. This practice should be used sparingly, as an influx of notifications or emails will tend to be ignored, so keep this for business critical flows that need to be reviewed quickly, for all other flows, a dashboard that can be viewed periodically is the best idea.
 
 # Environment Variables
-To be added...
+Environment Variables should be used parameter keys and values to be consumed in Flows or Apps to ensure healthy ALM processes. This should be things like simple configuration data, data sources where these are configurable like SharePoint, or other information that could be useful in flows. Environment variables should not be used to store passwords, API keys or other private keys. These should be handled in other technologies including but not limited to Azure Key Vault. However, storing the name of a key, then retrieved through the Key Vault connector is fine, but other methods like the Dataverse bound action, are also available.
+
+Unlike the Variables section of these coding standards, Environment Variables should be formatted with a prefix of the data type and a description. Environment Variables values are not easily accessible in a flow or in solutions if they have been removed before deployment (although they can be found in the Dataverse tables or Default Solution) so this helps makers identify the variable they will be working with.
+
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|StrTestEmail|Identifies the data type being String, description indicates this is a test email address|Email|Data type is implied but not explicit, no details of what the email is for|
+|JSNConfig|Identifies this Environment Variable as being JSON, description indicates this is configuration data|varConfig|Does not identify the data type so will need to be reviewed before it can be used|
+
+Using JSON to create configuration data that can be used across multiple flows is useful, as it prevents the creation and maintenance of multiple environment variables to do the same thing. E.g.
+
+`[
+{
+"SendEmail":true,
+"APIVersion":"1.12.3.2",
+"TestEmail":"MCJ@FakeEmail.Com",
+"TestAge":32,
+"LiveOrTest":"Live"
+}
+]`
+ 
+The above example prevents the need for 5 different Environment Variables to be created. The JSON can be parsed at the start of each flow or a function can be written to extract the values, but parsing the JSON is easier for most users and makes building and maintaining the flow more accessible.
 
 # Connections/Service Accounts/Service Principals
 To be added...
