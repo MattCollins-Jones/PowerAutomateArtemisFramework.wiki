@@ -79,11 +79,11 @@ The Flow trigger should be renamed to describe when the flow will trigger. E.g.
 Flow actions should be renamed as they are being created. If you write an expression manually and then change the name of an action later, you will need to update that expression in every place it is being used. This is not the case for dynamic content, but this practice should be followed regardless.
 An action should be renamed while still indicating the type of action that it is. As there is no way to define what an action is, a portion of the original name should remain. E.g.
 
-* **List Rows – List Account Records**
-
-* **Get Row – Get Contact Record**
-
-* **Update Row – Update Opportunity record with customer data**
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|List Rows – List Account Records| Identifies the action and the table the action is performed on| List Rows| Does not Identify the table|
+|Get Row – Get Contact Record| Identifies the action and the table the action is performed on| Find Contact Record| Does not maintain the action used|
+|Update Row – Update Opportunity record with customer data| Maintains action, identifies table and details what the action will do| Change Opportunity to include Account Number, Telephone Number, address...| Doesn't maintain the action name and includes too much information|
 
 Notes can be used on actions to explain where this action is being used elsewhere in the flow; this is particularly useful if you have large flows and are unsure if altering this action, could have consequences elsewhere. You can also use notes to copy the original action name, if you need to rename the action extensively but want to maintain a record of what the action used is.
 
@@ -92,11 +92,13 @@ Comments are less visible than notes, as comments are the Microsoft 365 collabor
 # Variables
 Variables need to be initialised before they can be used, this should be done at the start of a flow. The name of the variable should be prefixed “var” and then the name of the variable. E.g.
 
-* **varUserID**
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|varUserID| Prefix identifies it as a variable, description identifies it's the user's ID|User| Unclear that it this is a variable and that this is an ID for a user|
+|varCountOfRows| Prefix identifies it as a variable, description identifies it as a number| IntRows| Uses data type variable and doesn't specify this is a count of the rows|
 
-* **varCountOfRows**
+Although they do appear in their own section when picking dynamic content, prefixing these will help when writing expressions that include variables. Coding languages like JavaScript and CSS have typically used var for declaring variables as these are functions. Some coding languages prefix with the data type. While prefixing with data types is a good idea in some instances (See Environment Variables), prefixing with var easily identifies it as a variable and is consistent with approaches in JS and in some best practices instances, Power Fx. Giving all variables the same prefix would allow for intellisense to find them easily, so while this isn't in the product today, it might be in the future. With these variables being at the top of the flow, it is easy to open them and find their datatype without the need for them to be prefixed with it.
 
-Although they do appear in their own section when picking dynamic content, prefixing these will help when writing expressions that include variables.
 Variables need to be initialised first before they can be used, they cannot be initialised in a Scope or certain other controls. Therefore, it is best practice to initialise all your variables at the top of the flow, grouped together.
 
 # Scope
