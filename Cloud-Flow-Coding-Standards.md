@@ -170,15 +170,13 @@ Unlike the [Variables](https://github.com/MattCollins-Jones/PowerAutomateArtemis
 
 Using JSON to create configuration data that can be used across multiple flows is useful, as it prevents the creation and maintenance of multiple environment variables to do the same thing. E.g.
 
-`[
-{
+`{
 "SendEmail":true,
 "APIVersion":"1.12.3.2",
 "TestEmail":"MCJ@FakeEmail.Com",
 "TestAge":32,
 "LiveOrTest":"Live"
-}
-]`
+}`
  
 The above example prevents the need for 5 different Environment Variables to be created. The JSON can be parsed at the start of each flow or a function can be written to extract the values, but parsing the JSON is easier for most users and makes building and maintaining the flow more accessible.
 
