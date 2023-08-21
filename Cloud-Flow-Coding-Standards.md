@@ -178,7 +178,9 @@ Using JSON to create configuration data that can be used across multiple flows i
 "LiveOrTest":"Live"
 }`
  
-The above example prevents the need for 5 different Environment Variables to be created. The JSON can be parsed at the start of each flow or a function can be written to extract the values, but parsing the JSON is easier for most users and makes building and maintaining the flow more accessible.
+The above example prevents the need for 5 different Environment Variables to be created. The JSON can be parsed at the start of each flow or a function can be written to extract the values, but parsing the JSON is easier for most users and makes building and maintaining the flow more accessible. Writing an expression to get a value from this object, use:
+
+`parameters('JSNObject (mcj_JSNObject)')?['APIVersion']`
 
 # Connections/Service Accounts/Service Principals
 To be added...
