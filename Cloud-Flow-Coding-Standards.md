@@ -182,5 +182,23 @@ The above example prevents the need for 5 different Environment Variables to be 
 
 `parameters('JSNObject (mcj_JSNObject)')?['APIVersion']`
 
-# Connections/Service Accounts/Service Principals
+# Service Accounts and Service Principals
 To be added...
+
+# Connections
+Connection References should be used over Connections when creating flows. Connection References allow you to build a flow and point to a connection, but not store the connection (credentials) in the flow itself. When you deploy your solution to your UAT, Test, Pre-Prod or Production environments, you will be prompted to create a connection in that environment or select an existing one. This allows you to maintain a separation between environments, ensuring they are connecting to the right data, with the correct permissions each time. 
+
+There is no limit to the uses of Connection References, a single Connection Refence can be used many times across multiple solutions in an Environment. You may want to consider using multiple Connection References with different Service Accounts/Service Principals creating the connections, across multiple projects. Separating these can help identify flows for troubleshooting purposes if you know which solutions/flows use which credentials for the connection.
+
+e.g., Multiple projects use the Accounts table in Dataverse, a flow is updated records multiple times incorrectly. The audit log would show the user comes from the Sales Project, not the Customer Success or Customer Service Project. Reducing the flows to look through from 100, to 10.
+
+Flows in solutions will use Connection References by default but flows outside solutions will use Connections. If moving a flow from outside a solution to inside a solution, a Connection Reference should be created to replace the connection.
+
+A similar naming convention should be adopted for Connection References like Service Principals. It is important to name connection references, as several can be created easily with multiple developers working on a project. Often all of these are not needed and can be consolidated for easier deployment and management of solutions.
+
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|SvPr-Dataverse-Event-2142|Identifies the connection Service Principal for Dataverse and an Events Application and a project number.|SvPr-Dataverse|Does not identify which application, environment or project this connection reference will be used for.|
+|SvAcc-Dataverse-Asset|Identifies the connection as a Service Account, the technology and the solution/application it will be used for.|SvAcc-Asset|Does not identify the technology, making it difficult to understand what the connection reference is for when looking via a solution.|
+
+5 random numbers and letters will be appended to the end of a Connection Reference automatically. While I’ve not included them in the examples above, you can leave them for ease or clean them up as you go, it will not have a significant impact on your flow design.
