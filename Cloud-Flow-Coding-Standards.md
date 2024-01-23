@@ -183,7 +183,42 @@ The above example prevents the need for 5 different Environment Variables to be 
 `parameters('JSNObject (mcj_JSNObject)')?['APIVersion']`
 
 # Service Accounts and Service Principals
-To be added...
+Service Accounts or Service Principals should own all flows that are critical to business usage. Named user accounts should never be used to own a Flow. This is due to people leaving the business and the extra administration involved in finding these flows and changing the ownership and connections.
+
+If the Service Account or Service Principal (application user) owns the flow, they also need (not technical limitation, but a best practice) to create/own the connections, where possible. You can share the connections with the Service Account/Service Principal, but if the person leaves, the connection will need to be recreated, so should still be avoided.
+
+You can create an Application User in Dataverse and Synchronise it with a Service Principal and have that account own the flows, this allows the flows to consume API calls at a higher volume than the per user accounts API. However, having an Application User (Service Principal) own a Flow, means that the flow will require a Power Automate Process license, as there is no actual user owning this, therefore it is unlicensed. Flows that require a higher API threshold will need a Power Automate Process license regardless, it’s important to consider this when architecting your flow patterns and license requirements.
+
+Flows that run in the context of a Dynamics 365 Application, where Dynamics 365 Enterprise or Professional licenses have been purchased, can be owned by Service Principals/Application Users without requiring additional licenses and have a higher API limit.
+
+Most organisations, where a Power Apps Premium License is purchased for most/all users in an organisation, a combination of Service Accounts and Service Principals should be used. Service Accounts should own the flows (in the context of an App, so licensing is adhered to) while the connections inside the flows should be Service Principals, where this connector can use Service Principals, for example Dataverse supports Service Principals whereas SharePoint does not. 
+
+This method would provide the greatest benefit for small to medium organisations, as a Service Principal is more secure than a user account and can be unaffected by MFA but runs in the context of a Power Apps Premium license. The flow will consume the Service Accounts API limits, so for large organisations with large flows that consume a lot of API request per run, consider Power Automate Process licenses and Service Principal Owners.
+Large to Enterprise organisations, where API throttling is a concern and cost is not, should consider the switch to Service Principals to own the flow and connections. This option is often too pricey for smaller organisations but large to enterprise will mostly be using premium features and may require tens of thousands of flow runs; these will likely outweigh the additional costs.
+The below table should be used as a guide only when considering flow account architecture.
+
+
+![SPSAReconmendations](https://github.com/MattCollins-Jones/PowerAutomateArtemisFramework/assets/60160115/71ec141f-ccb7-4d01-9393-bdd827d0ac8e)
+
+The table above has several squares that are neutral, meaning these can be used if cost or other factors are not an issue, but likely the recommended alternative will be used instead. A combination of the recommended and acceptable can also be achieved in some circumstances, if the architecture, including cost, security, scalability have all been considered. This is a guide only, it should not be used to prove or disprove licensing and when in doubt, always check with Microsoft or a Microsoft Partner for licensing and architecture adherence. 
+
+
+Service Principals should be carefully named, as with any component of Power Automate or Code. Below are some examples of good and bad naming conventions for Service Principals.
+
+
+
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|SvPr-Dataverse-Event|Identifies it as a Service Principal for Dataverse and an Events Application|SvPr-Dataverse|Does not identify which application or environment this Service Principal will be used for|
+|SvPr-Dataverse-HO-Asset|Identifies the business area using this service principal as “HO” or Head Office. Good for larger organisations|SvPr-DV-HO-ASS|Too many acronyms, might be difficult to decipher for new people.|
+
+Service Accounts will usually be created and follow some similar naming convention to the organisation. If the organisation does not have a naming convention, the below tables are some examples of how Service Accounts can be named for Power Platform Projects
+
+| Good Example | Good Reason | Bad Example | Bad Reason |
+|--------------|-------------|-------------|------------|
+|SvAcc-UKSales PPAdmin|Identifies it as a Service account and the business unit the account belongs to.|Service-Account Admin|Generic, does not detail who the account is for or any technology.|
+|SvAcc-UK D365 Admin|Identifies the business area unit and technology.|SvAcc-UKSales TimeSheet Proj - PPAdmin|Too much detail, project specific should be avoided.|
+
 
 # Connections
 Connection References should be used over Connections when creating flows. Connection References allow you to build a flow and point to a connection, but not store the connection (credentials) in the flow itself. When you deploy your solution to your UAT, Test, Pre-Prod or Production environments, you will be prompted to create a connection in that environment or select an existing one. This allows you to maintain a separation between environments, ensuring they are connecting to the right data, with the correct permissions each time. 
@@ -199,6 +234,6 @@ A similar naming convention should be adopted for Connection References like Ser
 | Good Example | Good Reason | Bad Example | Bad Reason |
 |--------------|-------------|-------------|------------|
 |SvPr-Dataverse-Event-2142|Identifies the connection Service Principal for Dataverse and an Events Application and a project number.|SvPr-Dataverse|Does not identify which application, environment or project this connection reference will be used for.|
-|SvAcc-Dataverse-Asset|Identifies the connection as a Service Account, the technology and the solution/application it will be used for.|SvAcc-Asset|Does not identify the technology, making it difficult to understand what the connection reference is for when looking via a solution.|
+|SvAcc-Dataverse-Asset92512|Identifies the connection as a Service Account, the technology and the solution/application it will be used for.|SvAcc-Asset|Does not identify the technology, making it difficult to understand what the connection reference is for when looking via a solution.|
 
 5 random numbers and letters will be appended to the end of a Connection Reference automatically. While I’ve not included them in the examples above, you can leave them for ease or clean them up as you go, it will not have a significant impact on your flow design.
