@@ -224,7 +224,7 @@ Service Accounts will usually be created and follow some similar naming conventi
 |SvAcc-UK D365 Admin|Identifies the business area unit and technology.|SvAcc-UKSales TimeSheet Proj - PPAdmin|Too much detail, project specific should be avoided.|
 
 
-# Connections
+# Connection References and Connections
 Connection References should be used over Connections when creating flows. Connection References allow you to build a flow and point to a connection, but not store the connection (credentials) in the flow itself. When you deploy your solution to your UAT, Test, Pre-Prod or Production environments, you will be prompted to create a connection in that environment or select an existing one. This allows you to maintain a separation between environments, ensuring they are connecting to the right data, with the correct permissions each time. 
 
 There is no limit to the uses of Connection References, a single Connection Refence can be used many times across multiple solutions in an Environment. You may want to consider using multiple Connection References with different Service Accounts/Service Principals creating the connections, across multiple projects. Separating these can help identify flows for troubleshooting purposes if you know which solutions/flows use which credentials for the connection.
