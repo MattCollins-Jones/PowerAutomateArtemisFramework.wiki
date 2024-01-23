@@ -6,4 +6,4 @@ V1.2 - Update to add CUD prefix, Added good/bad example tables, Added Environmen
 
 V1.3 - Added Connections vs Connection References and naming conventions
 
-V2.0 - Service Principals and Service Accounts
+V2.0 - Service Principals and Service Accounts 🔥🔥🔥
