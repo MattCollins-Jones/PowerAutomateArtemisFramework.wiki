@@ -210,7 +210,7 @@ Service Principals should be carefully named, as with any component of Power Aut
 | Good Example | Good Reason | Bad Example | Bad Reason |
 |--------------|-------------|-------------|------------|
 |SvPr-Dataverse-Event|Identifies it as a Service Principal for Dataverse and an Events Application|SvPr-Dataverse|Does not identify which application or environment this Service Principal will be used for|
-|SvPr-Dataverse-HO-Asset|Identifies the business area using this service principal as “HO” or Head Office. Good for larger organisations|SvPr-DV-HO-ASS|Too many acronyms, might be difficult to decipher for new people.|
+|SvPr-Dataverse-HO-Asset|Identifies the business area using this Service Principal as “HO” or Head Office. Good for larger organisations|SvPr-DV-HO-ASS|Too many acronyms, might be difficult to decipher for new people.|
 
 Service Accounts will usually be created and follow some similar naming convention to the organisation. If the organisation does not have a naming convention, the below tables are some examples of how Service Accounts can be named for Power Platform Projects
 
